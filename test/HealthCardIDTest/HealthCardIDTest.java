@@ -32,6 +32,4 @@ public class HealthCardIDTest {
     public void codeIsTooLongTest() {
         assertThrows(WrongFormatException.class, () -> new HealthCardID("1234567812345672345678"));
     }
-
-
 }
