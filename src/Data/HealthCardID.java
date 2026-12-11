@@ -9,7 +9,22 @@ final public class HealthCardID {
     //Atributs necessaris
     private final String personalID;
     //Constructor
-    public HealthCardID(String code) { this.personalID = code; }
+    public HealthCardID(String code) throws ConstructorParameterIsNullException, WrongFormatException{
+        this.personalID = code;
+        //Comprobar que el id no sea null
+        if (code == null){
+            throw new ConstructorParameterIsNullException("El id no puede ser NULL");
+        }
+
+        if (code.length() != 16){
+            throw new WrongFormatException("El id tiene que tener exactamente 16 caracteres");
+        }
+        //Esto lo ha hecho la IA que indica como tiene que ser el formato (letras min y mayus de la a a la z y 16 caracteres)
+        //if (!code.matches("[a-zA-Z0-9]{16}")) {
+        //    throw new WrongFormatException("El id debe tener 16 caracteres alfanuméricos");
+        //}
+    }
+
     //Getter del id
     public String getPersonalID() { return personalID; }
 
